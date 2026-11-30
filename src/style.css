@@ -178,4 +178,13 @@ main, .footer { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
   .section { padding: 28px 0; break-inside: avoid-page; }
   .grid { grid-template-columns: repeat(2, 1fr); }
   .card, .cert { box-shadow: none; }
+  #highlight, #projects { break-before: page; break-inside: auto; border-top: none; }
+  .highlight { padding: 20px; box-shadow: none; }
+  .hl-head .btn { display: none; }
+  .hl-shots { grid-template-columns: 3fr 1fr; gap: 10px; }
+  .shot.main { max-height: 200px; object-fit: cover; object-position: top; }
+  .hl-foot { margin-top: 12px !important; padding-top: 10px; }
+  .shot-side .shot:not(.mobile) { display: none; }
+  .shot.mobile { max-width: 92px; }
+  .hl-summary { margin-top: 14px !important; }
 }
