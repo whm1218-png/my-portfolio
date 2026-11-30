@@ -21,14 +21,15 @@ a:hover { text-decoration: underline; }
 
 .nav {
   position: sticky; top: 0; z-index: 10;
-  display: flex; justify-content: space-between; align-items: center;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
   padding: 14px max(24px, calc((100vw - 1040px) / 2));
   background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
-.brand { font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
-.nav nav { display: flex; gap: 22px; }
-.nav nav a { color: var(--muted); font-size: 0.95rem; }
+.brand { flex-shrink: 0; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+.nav nav { display: flex; gap: 22px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.nav nav::-webkit-scrollbar { display: none; }
+.nav nav a { flex-shrink: 0; color: var(--muted); font-size: 0.95rem; }
 .nav nav a:hover { color: var(--accent); text-decoration: none; }
 
 main, .footer { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
@@ -47,9 +48,36 @@ main, .footer { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 .accent { color: var(--accent); }
 .lead { font-size: 1.1rem; color: var(--muted); max-width: 520px; margin: 0; }
 .cta { display: flex; gap: 12px; margin-top: 28px; }
-.avatar {
-  flex-shrink: 0; width: 220px; height: 220px; border-radius: 50%; object-fit: cover;
-  border: 6px solid #fff; box-shadow: 0 10px 40px rgba(37, 99, 235, 0.18);
+.hero-text { flex: 1 1 0; min-width: 0; }
+.hero-preview {
+  flex: 0 0 440px; display: block; color: var(--text);
+  transition: transform 0.2s;
+}
+.hero-preview:hover { transform: translateY(-4px); text-decoration: none; }
+.browser {
+  border-radius: 14px; overflow: hidden; background: #fff;
+  border: 1px solid var(--border); box-shadow: 0 18px 48px rgba(37, 99, 235, 0.16);
+}
+.browser-bar { display: flex; gap: 6px; padding: 10px 12px; background: var(--bg-soft); border-bottom: 1px solid var(--border); }
+.browser-bar span { width: 10px; height: 10px; border-radius: 50%; background: #d5dbe5; }
+.browser img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+.hero-preview-label { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.hero-preview-label strong { font-size: 1.05rem; }
+.sub-h { margin: 28px 0 12px; font-size: 1.1rem; }
+
+/* Contact */
+.contacts { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 18px; }
+.contact {
+  display: flex; align-items: center; gap: 14px; padding: 18px 20px;
+  border: 1px solid var(--border); border-radius: 14px; background: #fff; color: var(--text);
+  transition: border-color 0.15s, transform 0.15s;
+}
+.contact:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+.contact > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.contact .muted { overflow-wrap: anywhere; }
+.contact-icon {
+  flex-shrink: 0; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent); font-weight: 800;
 }
 .hero-certs {
   display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 28px 0 0;
@@ -145,6 +173,7 @@ main, .footer { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
   display: block; width: 100%; border-radius: 12px; border: 1px solid var(--border);
   background: #fff; box-shadow: 0 4px 16px rgba(16, 24, 40, 0.06);
 }
+.hl-shots > *, .hl-cols > * { min-width: 0; }
 .shot-side { display: grid; grid-template-columns: 1fr; gap: 14px; }
 .shot.mobile { max-width: 150px; margin: 0 auto; border-radius: 18px; }
 .hl-summary { margin: 24px 0 8px !important; font-size: 1.02rem; }
@@ -162,10 +191,18 @@ main, .footer { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
 .footer { padding-top: 32px; padding-bottom: 48px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
 
+@media (max-width: 960px) {
+  .hero-preview { flex-basis: 340px; }
+}
+
 @media (max-width: 720px) {
-  .hero { flex-direction: column-reverse; align-items: flex-start; padding: 48px 0; }
-  .avatar { width: 140px; height: 140px; }
-  .nav nav { gap: 12px; font-size: 0.85rem; }
+  .hero { flex-direction: column; align-items: stretch; padding: 48px 0; }
+  .hero-preview { flex-basis: auto; }
+  .nav { padding-left: 20px; padding-right: 20px; }
+  .nav nav { gap: 14px; }
+  .nav nav a { font-size: 0.85rem; }
+  main, .footer { padding: 0 20px; }
+  .cta { flex-wrap: wrap; }
 }
 
 /* PDF 인쇄용 */
