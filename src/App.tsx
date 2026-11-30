@@ -11,6 +11,7 @@ export default function App() {
         <nav>
           <a href="#about">소개</a>
           <a href="#skills">기술</a>
+          <a href="#certs">자격증</a>
           <a href="#projects">프로젝트</a>
           <a href="#contact">연락처</a>
         </nav>
@@ -18,23 +19,37 @@ export default function App() {
 
       <main id="top">
         <section className="hero">
-          <p className="eyebrow">
-            {profile.school} · {profile.role}
-          </p>
-          <h1>
-            안녕하세요,
-            <br />
-            <span className="accent">{profile.name}</span>입니다.
-          </h1>
-          <p className="lead">{profile.tagline}</p>
-          <div className="cta">
-            <a className="btn primary" href="#projects">
-              프로젝트 보기
-            </a>
-            <a className="btn" href={profile.links.github} target="_blank" rel="noreferrer">
-              GitHub
-            </a>
+          <div className="hero-text">
+            <p className="eyebrow">
+              {profile.school} · {profile.role}
+            </p>
+            <h1>
+              안녕하세요,
+              <br />
+              <span className="accent">{profile.name}</span>입니다.
+            </h1>
+            <p className="lead">{profile.tagline}</p>
+            <div className="cta">
+              <a className="btn primary" href="#projects">
+                프로젝트 보기
+              </a>
+              <a className="btn" href={profile.links.github} target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+            </div>
+            <ul className="hero-certs">
+              {profile.certificates.map((c) => (
+                <li key={c.name}>{c.name}</li>
+              ))}
+            </ul>
           </div>
+          <img
+            className="avatar"
+            src={`https://github.com/${profile.githubUser}.png?size=400`}
+            alt={`${profile.name} 프로필 사진`}
+            width={220}
+            height={220}
+          />
         </section>
 
         <section id="about" className="section">
@@ -51,6 +66,23 @@ export default function App() {
               <span key={s} className="tag">
                 {s}
               </span>
+            ))}
+          </div>
+        </section>
+
+        <section id="certs" className="section">
+          <h2>자격증</h2>
+          <div className="certs">
+            {profile.certificates.map((c) => (
+              <div key={c.name} className="cert">
+                <span className="cert-icon" aria-hidden="true">
+                  ✓
+                </span>
+                <div>
+                  <h3>{c.name}</h3>
+                  <p>{c.desc}</p>
+                </div>
+              </div>
             ))}
           </div>
         </section>
@@ -73,7 +105,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        © {new Date().getFullYear()} {profile.name}. {profile.school} 포트폴리오 과제.
+        © {new Date().getFullYear()} {profile.name}. {profile.school} 포트폴리오.
       </footer>
     </>
   )

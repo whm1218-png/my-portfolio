@@ -11,6 +11,11 @@ export const profile = {
     '운동 기록 앱 LiftLog처럼 실제로 쓸 수 있는 서비스를 기획부터 구현, 발표까지 직접 진행해 왔습니다.',
   ],
   skills: ['HTML', 'CSS', 'JavaScript', 'Flutter', 'Dart', 'C++', 'React', 'Git / GitHub'],
+  certificates: [
+    { name: '리눅스마스터 2급', desc: '리눅스 운영체제와 서버 관리 능력' },
+    { name: '정보기기운용기능사', desc: '컴퓨터·정보기기 운용 및 유지보수 능력' },
+    { name: '엑셀', desc: '스프레드시트 데이터 처리·분석 능력' },
+  ],
   links: {
     github: 'https://github.com/whm1218-png',
     email: '', // 예: 'me@example.com' (비워두면 숨김)
@@ -21,6 +26,7 @@ export interface ProjectOverride {
   title?: string
   description?: string
   tags?: string[]
+  language?: string // GitHub의 자동 언어 감지가 틀릴 때 직접 지정
   demo?: string
   featured?: boolean
 }
@@ -38,6 +44,7 @@ export const overrides: Record<string, ProjectOverride> = {
     title: 'Health App (점진적 과부하 × 1RM)',
     description:
       'Flutter로 만든 다크 모드 기반 헬스 앱. Epley e1RM 계산과 점진적 과부하 피드백을 제공합니다.',
+    language: 'Dart',
     tags: ['Flutter', 'Epley e1RM', '다크 모드'],
     featured: true,
   },
@@ -59,7 +66,8 @@ export const overrides: Record<string, ProjectOverride> = {
   project_b: {
     title: '프로젝트 B',
     description: 'Flutter로 시작한 크로스 플랫폼 앱 프로젝트.',
-    tags: ['Flutter', 'C++'],
+    language: 'Dart',
+    tags: ['Flutter', '크로스 플랫폼'],
   },
   TIL: {
     title: 'TIL (Today I Learned)',

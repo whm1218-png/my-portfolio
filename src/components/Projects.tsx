@@ -31,12 +31,15 @@ export default function Projects() {
       })
   }, [state])
 
+  const langOf = (r: Repo) => overrides[r.name]?.language ?? r.language
+
   const languages = useMemo(
-    () => ['전체', ...Array.from(new Set(repos.map((r) => r.language).filter(Boolean) as string[]))],
+    () => ['전체', ...Array.from(new Set(repos.map(langOf).filter(Boolean) as string[]))],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [repos],
   )
 
-  const shown = filter === '전체' ? repos : repos.filter((r) => r.language === filter)
+  const shown = filter === '전체' ? repos : repos.filter((r) => langOf(r) === filter)
 
   return (
     <section id="projects" className="section">
@@ -77,12 +80,14 @@ export default function Projects() {
                   <h3>{o?.title ?? r.name}</h3>
                   <p>{o?.description ?? r.description ?? '설명을 준비 중입니다.'}</p>
                   <div className="tags">
-                    {r.language && <span className="tag lang">{r.language}</span>}
-                    {(o?.tags ?? r.topics ?? []).map((t) => (
-                      <span key={t} className="tag">
-                        {t}
-                      </span>
-                    ))}
+                    {langOf(r) && <span className="tag lang">{langOf(r)}</span>}
+                    {(o?.tags ?? r.topics ?? [])
+                      .filter((t) => t.toLowerCase() !== langOf(r)?.toLowerCase())
+                      .map((t) => (
+                        <span key={t} className="tag">
+                          {t}
+                        </span>
+                      ))}
                   </div>
                   <div className="card-foot">
                     <span className="muted">
