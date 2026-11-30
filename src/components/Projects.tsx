@@ -43,7 +43,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="section">
-      <h2>프로젝트</h2>
+      <h2>GitHub 프로젝트</h2>
       <p className="muted">GitHub 저장소와 자동으로 연동되어 최신 상태를 보여줍니다.</p>
 
       {state.status === 'loading' && <p className="muted">불러오는 중...</p>}
@@ -76,7 +76,7 @@ export default function Projects() {
               const demo = o?.demo ?? r.homepage
               return (
                 <article key={r.id} className={o?.featured ? 'card featured' : 'card'}>
-                  {o?.featured && <span className="badge">대표 프로젝트</span>}
+                  {o?.featured && <span className="badge">주요</span>}
                   <h3>{o?.title ?? r.name}</h3>
                   <p>{o?.description ?? r.description ?? '설명을 준비 중입니다.'}</p>
                   <div className="tags">

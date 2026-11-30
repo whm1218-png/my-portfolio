@@ -8,7 +8,7 @@ export const profile = {
   tagline: '아이디어를 앱과 웹으로 만들어 보는 개발자입니다.',
   about: [
     '신구대학교에서 소프트웨어를 공부하며 웹과 모바일 앱 프로젝트를 만들고 있습니다.',
-    '운동 기록 앱 LiftLog처럼 실제로 쓸 수 있는 서비스를 기획부터 구현, 발표까지 직접 진행해 왔습니다.',
+    '팀 뇌파민의 잼박스(JamBox)에서 기획·QA를 맡아 실제 배포된 웹·앱 서비스를 함께 만들었고, 운동 기록 앱 LiftLog처럼 실제로 쓸 수 있는 서비스를 기획부터 발표까지 진행해 왔습니다.',
   ],
   skills: ['HTML', 'CSS', 'JavaScript', 'Flutter', 'Dart', 'C++', 'React', 'Git / GitHub'],
   certificates: [
@@ -20,6 +20,32 @@ export const profile = {
     github: 'https://github.com/whm1218-png',
     email: '', // 예: 'me@example.com' (비워두면 숨김)
   },
+}
+
+// 메인 대표 프로젝트 (다른 계정의 비공개 저장소라 GitHub 자동 연동 대신 직접 작성)
+export const highlight = {
+  title: '잼박스 (JamBox)',
+  subtitle: '일상 속 즐거움을 설계하는 오락·레저 서비스',
+  team: '팀 뇌파민 (Neuromin) · 3인 팀 프로젝트',
+  period: '2026.09 ~ 2026.11',
+  role: '기획 · QA',
+  summary:
+    '내 주변 놀거리 추천, 오늘 뭐하지? 뽑기, 친구와 같이 정하기(투표), 전국 축제 정보와 GPS 축제 도장판, 놀이 일지와 도감·배지까지 제공하는 웹 + 모바일 앱 서비스입니다. 하나의 모노레포에서 웹과 Android·iOS 앱을 함께 개발해 AWS에 실제 배포했습니다.',
+  contributions: [
+    '웹·앱 로그인·회원가입 흐름 QA 검증 (이메일·전화번호·SNS 로그인, 비회원, 오류 케이스)',
+    '전화번호 형식(지역번호 대응)·닉네임 선택 입력 등 UX 개선 아이디어 제공',
+    '프로필 사진·본인 확인 등 계정 기능 기획 아이디어 제안',
+    '발견한 이슈(로그인 풀림 등) 피드백 및 재현 확인',
+  ],
+  features: ['장소 추천 지도', '오늘 뭐하지? 뽑기', '같이 정하기 투표', '축제 도장판', '놀이 일지·도감', 'AI 화면 팁'],
+  stack: ['C# / .NET 10', 'Blazor', '.NET MAUI', 'ASP.NET Core', 'PostgreSQL (RDS)', 'AWS EC2·S3', 'Supabase Auth', 'Amazon Bedrock'],
+  images: [
+    { src: 'jambox/web-home.jpg', alt: '잼박스 웹 홈 화면' },
+    { src: 'jambox/web-recommend.jpg', alt: '잼박스 장소 추천 지도 화면' },
+    { src: 'jambox/mobile-home.jpg', alt: '잼박스 모바일 앱 홈 화면', mobile: true },
+  ],
+  demo: 'https://43-200-152-229.sslip.io',
+  repoNote: '저장소는 비공개 (팀장 계정)',
 }
 
 export interface ProjectOverride {
@@ -85,4 +111,5 @@ export const hidden = [
   'web_version2',
   'presentation-2min.html',
   'whm1218-png.github.io',
+  'my-portfolio',
 ]

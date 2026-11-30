@@ -1,5 +1,6 @@
 import { profile } from './config.ts'
 import Projects from './components/Projects.tsx'
+import Highlight from './components/Highlight.tsx'
 
 export default function App() {
   return (
@@ -12,7 +13,7 @@ export default function App() {
           <a href="#about">소개</a>
           <a href="#skills">기술</a>
           <a href="#certs">자격증</a>
-          <a href="#projects">프로젝트</a>
+          <a href="#highlight">프로젝트</a>
           <a href="#contact">연락처</a>
         </nav>
       </header>
@@ -30,7 +31,7 @@ export default function App() {
             </h1>
             <p className="lead">{profile.tagline}</p>
             <div className="cta">
-              <a className="btn primary" href="#projects">
+              <a className="btn primary" href="#highlight">
                 프로젝트 보기
               </a>
               <a className="btn" href={profile.links.github} target="_blank" rel="noreferrer">
@@ -86,6 +87,8 @@ export default function App() {
             ))}
           </div>
         </section>
+
+        <Highlight />
 
         <Projects />
 

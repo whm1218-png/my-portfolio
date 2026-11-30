@@ -127,6 +127,39 @@ main, .footer { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; }
 .links { display: flex; gap: 14px; font-weight: 600; }
 
+/* Highlight (메인 프로젝트) */
+.highlight {
+  padding: 32px; border-radius: 20px; border: 1px solid #c9d6ee;
+  background: linear-gradient(180deg, #f3f7ff, #fff 45%);
+  box-shadow: 0 10px 32px rgba(37, 99, 235, 0.08);
+}
+.hl-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.hl-head h3 { margin: 10px 0 2px; font-size: 1.8rem; letter-spacing: -0.02em; }
+.hl-sub { margin: 0; color: var(--muted); }
+.hl-meta { display: flex; flex-wrap: wrap; gap: 10px 36px; margin: 22px 0; padding: 0; }
+.hl-meta div { display: flex; gap: 10px; }
+.hl-meta dt { color: var(--muted); font-size: 0.9rem; }
+.hl-meta dd { margin: 0; font-weight: 600; font-size: 0.95rem; }
+.hl-shots { display: grid; grid-template-columns: 2.2fr 1fr; gap: 14px; align-items: start; }
+.shot {
+  display: block; width: 100%; border-radius: 12px; border: 1px solid var(--border);
+  background: #fff; box-shadow: 0 4px 16px rgba(16, 24, 40, 0.06);
+}
+.shot-side { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.shot.mobile { max-width: 150px; margin: 0 auto; border-radius: 18px; }
+.hl-summary { margin: 24px 0 8px !important; font-size: 1.02rem; }
+.hl-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 12px; }
+.hl-cols h4 { margin: 14px 0 10px; font-size: 1rem; }
+.hl-list { margin: 0; padding-left: 18px; color: var(--text); font-size: 0.95rem; }
+.hl-list li { margin-bottom: 4px; }
+.hl-foot { margin-top: 22px !important; padding-top: 16px; border-top: 1px dashed var(--border); }
+
+@media (max-width: 720px) {
+  .highlight { padding: 20px; }
+  .hl-head { flex-direction: column; }
+  .hl-shots, .hl-cols { grid-template-columns: 1fr; }
+}
+
 .footer { padding-top: 32px; padding-bottom: 48px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
 
 @media (max-width: 720px) {
