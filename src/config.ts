@@ -26,7 +26,7 @@ export const profile = {
 export const highlight = {
   title: '잼박스 (JamBox)',
   subtitle: '일상 속 즐거움을 설계하는 오락·레저 서비스',
-  team: '팀 뇌파민 (Neuromin) · 3인 팀 프로젝트',
+  team: '뇌파민 (Neuromin) · 3인 팀 프로젝트',
   period: '2026.09 ~ 2026.11',
   role: '기획 · QA',
   summary:
