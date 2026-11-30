@@ -2,7 +2,7 @@
 
 export const profile = {
   githubUser: 'whm1218-png',
-  name: 'whm1218-png', // TODO: 본인 이름으로 변경
+  name: '황종현',
   school: '신구대학교',
   role: '소프트웨어 개발자 지망생',
   tagline: '아이디어를 앱과 웹으로 만들어 보는 개발자입니다.',
