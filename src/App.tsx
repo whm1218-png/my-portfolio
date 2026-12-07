@@ -1,20 +1,23 @@
-import { highlight, profile } from './config.ts'
+import { highlight as h, profile } from './config.ts'
 import Projects from './components/Projects.tsx'
 import Highlight from './components/Highlight.tsx'
 
 const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`
 
 export default function App() {
+  const [web, , mobile] = h.images
+
   return (
     <>
       <header className="nav">
         <a href="#top" className="brand">
-          {profile.name}
+          <span className="brand-mark">J</span>
+          {profile.name} <span className="brand-sub">포트폴리오</span>
         </a>
         <nav>
-          <a href="#highlight">잼박스</a>
+          <a href="#highlight">서비스</a>
+          <a href="#role">내 역할</a>
           <a href="#about">소개</a>
-          <a href="#certs">자격증</a>
           <a href="#projects">프로젝트</a>
           <a href="#contact">연락처</a>
         </nav>
@@ -23,88 +26,100 @@ export default function App() {
       <main id="top">
         <section className="hero">
           <div className="hero-text">
-            <p className="eyebrow">
-              {profile.school} · {profile.role}
+            <p className="hero-meta">
+              <span className="pill">대표 프로젝트</span>
+              {h.team.split(' · ')[0]} · {h.period}
             </p>
             <h1>
-              안녕하세요,
+              {h.headline[0]}
               <br />
-              <span className="accent">{profile.name}</span>입니다.
+              <mark>{h.headline[1]}</mark>
             </h1>
-            <p className="lead">{profile.tagline}</p>
+            <p className="lead">
+              <strong>잼박스(JamBox)</strong> — {h.subtitle}.
+              <br />
+              {profile.name}은 이 서비스의 <strong>{h.role}</strong>를 맡았습니다.
+            </p>
             <div className="cta">
-              <a className="btn primary" href="#highlight">
-                잼박스 프로젝트 보기
+              <a className="btn primary" href={h.demo} target="_blank" rel="noreferrer">
+                잼박스 써 보기 ↗
               </a>
-              <a className="btn" href={highlight.demo} target="_blank" rel="noreferrer">
-                서비스 바로가기
+              <a className="btn" href="#highlight">
+                자세히 보기
               </a>
             </div>
-            <ul className="hero-certs">
-              {profile.certificates.map((c) => (
-                <li key={c.name}>{c.name}</li>
-              ))}
-            </ul>
           </div>
 
-          <a className="hero-preview" href="#highlight" aria-label="잼박스 프로젝트로 이동">
+          <div className="hero-visual" aria-hidden="true">
             <div className="browser">
               <div className="browser-bar">
                 <span />
                 <span />
                 <span />
               </div>
-              <img src={asset(highlight.images[0].src)} alt={highlight.images[0].alt} />
+              <img src={asset(web.src)} alt="" />
             </div>
-            <div className="hero-preview-label">
-              <span className="badge">메인 프로젝트</span>
-              <strong>{highlight.title}</strong>
-              <span className="muted">
-                {highlight.team.split(' · ')[0]} · {highlight.role}
-              </span>
-            </div>
-          </a>
+            <img className="phone" src={asset(mobile.src)} alt="" />
+          </div>
         </section>
+
+        <ul className="stats">
+          {h.stats.map((s) => (
+            <li key={s.value}>
+              <strong>{s.value}</strong>
+              <span>{s.label}</span>
+            </li>
+          ))}
+        </ul>
 
         <Highlight />
 
         <section id="about" className="section">
-          <h2>소개</h2>
-          {profile.about.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-          <h3 className="sub-h">기술 스택</h3>
-          <div className="tags big">
-            {profile.skills.map((s) => (
-              <span key={s} className="tag">
-                {s}
-              </span>
-            ))}
-          </div>
-        </section>
+          <p className="kicker">03 · 만든 사람</p>
+          <h2>{profile.name}</h2>
+          <p className="section-lead">{profile.tagline}</p>
 
-        <section id="certs" className="section">
-          <h2>자격증</h2>
-          <div className="certs">
-            {profile.certificates.map((c) => (
-              <div key={c.name} className="cert">
-                <span className="cert-icon" aria-hidden="true">
-                  ✓
-                </span>
-                <div>
-                  <h3>{c.name}</h3>
-                  <p>{c.desc}</p>
-                </div>
+          <div className="about-grid">
+            <div>
+              {profile.about.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+              <p className="muted">
+                {profile.school} · {profile.role}
+              </p>
+              <h3 className="sub-h">기술 스택</h3>
+              <div className="tags">
+                {profile.skills.map((s) => (
+                  <span key={s} className="tag">
+                    {s}
+                  </span>
+                ))}
               </div>
-            ))}
+            </div>
+
+            <div id="certs" className="certs">
+              <h3 className="sub-h first">자격증</h3>
+              {profile.certificates.map((c) => (
+                <div key={c.name} className="cert">
+                  <span className="cert-icon" aria-hidden="true">
+                    ✓
+                  </span>
+                  <div>
+                    <strong>{c.name}</strong>
+                    <p>{c.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
         <Projects />
 
-        <section id="contact" className="section">
-          <h2>연락처</h2>
-          <p className="muted">프로젝트나 협업에 관심이 있으시면 편하게 연락 주세요.</p>
+        <section id="contact" className="section contact-section">
+          <p className="kicker">05 · 연락처</p>
+          <h2>함께 만들고 싶은 서비스가 있다면</h2>
+          <p className="section-lead">편하게 연락 주세요.</p>
           <div className="contacts">
             <a className="contact" href={profile.links.github} target="_blank" rel="noreferrer">
               <span className="contact-icon" aria-hidden="true">
@@ -115,13 +130,13 @@ export default function App() {
                 <span className="muted">github.com/{profile.githubUser}</span>
               </span>
             </a>
-            <a className="contact" href={highlight.demo} target="_blank" rel="noreferrer">
+            <a className="contact" href={h.demo} target="_blank" rel="noreferrer">
               <span className="contact-icon" aria-hidden="true">
                 J
               </span>
               <span>
                 <strong>잼박스 서비스</strong>
-                <span className="muted">{highlight.demo.replace('https://', '')}</span>
+                <span className="muted">{h.demo.replace('https://', '')}</span>
               </span>
             </a>
             {profile.links.email && (
@@ -140,7 +155,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        © {new Date().getFullYear()} {profile.name}. {profile.school} 포트폴리오.
+        © {new Date().getFullYear()} {profile.name} · {profile.school}
       </footer>
     </>
   )
