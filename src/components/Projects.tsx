@@ -43,7 +43,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="section">
-      <p className="kicker">04 · 다른 프로젝트</p>
+      <p className="kicker">프로젝트</p>
       <h2>GitHub에 올린 작업들</h2>
       <p className="section-lead">GitHub 저장소와 자동으로 연동되어 최신 상태를 보여줍니다.</p>
 
